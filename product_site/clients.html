@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+
+<!--
+Name: Devin Castillo
+Date: 12/6/2026
+Description: A dashboard for personal trainers to manage their clients and track progress
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BetterGains - Manage Clients</title>
+    <meta name="description" content="Manage personal training clients, workout plans, completed sessions, and fitness progress.">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/clients.js" defer></script>
+</head>
+<body>
+    <div class="header">
+        <img src="images/bettergains_logo.png" alt="BetterGains Logo" height="40">
+        <h1>Manage Clients</h1>
+        <a href="home.html">Home</a>
+        <a href="trainer_search.html">Trainer Search</a>
+        <a href="current_trainer.html">Your Trainer</a>
+        <a href="clients.html" aria-current="page">Manage Clients</a>
+    </div>
+    <hr>
+
+    <main class="content client-dashboard">
+        <section aria-labelledby="dashboard-heading">
+            <h2 id="dashboard-heading">Your Client Dashboard</h2>
+            <p>Keep client details, workout plans, completed sessions, and training progress organized in one place.</p>
+            <div class="client-summary" aria-label="Client summary">
+                <p><strong id="client-count">0</strong><br>Clients</p>
+                <p><strong id="session-count">0</strong><br>Completed sessions</p>
+                <p><strong id="average-progress">0%</strong><br>Average progress</p>
+            </div>
+        </section>
+        <hr>
+
+        <section class="client-panel" aria-labelledby="client-form-heading">
+            <h2 id="client-form-heading">Add a Client</h2>
+            <form id="client-form">
+                <input type="hidden" id="client-id">
+                <div class="client-form-grid">
+                    <div>
+                        <label for="client-name">Name</label>
+                        <input type="text" id="client-name" name="name" required minlength="2">
+                    </div>
+                    <div>
+                        <label for="client-email">Email</label>
+                        <input type="email" id="client-email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="client-goals">Fitness goals</label>
+                        <input type="text" id="client-goals" name="goals" required>
+                    </div>
+                    <div>
+                        <label for="client-experience">Experience level</label>
+                        <select id="client-experience" name="experienceLevel" required>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="client-workout-plan">Workout plan</label>
+                        <input type="text" id="client-workout-plan" name="workoutPlan" placeholder="e.g., 3-day full-body strength">
+                    </div>
+                    <div>
+                        <label for="client-progress">Progress (%)</label>
+                        <input type="number" id="client-progress" name="progress" min="0" max="100" step="1" value="0" required>
+                    </div>
+                </div>
+                <div class="client-form-actions">
+                    <button type="submit" class="buttons" id="client-submit">Add Client</button>
+                    <button type="button" class="buttons client-secondary-button" id="cancel-edit" hidden>Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+        <hr>
+
+        <section aria-labelledby="clients-heading">
+            <div class="client-list-heading">
+                <h2 id="clients-heading">Clients</h2>
+                <label for="client-search">Search clients</label>
+                <input type="search" id="client-search" placeholder="Name, email, or goal" autocomplete="off">
+            </div>
+            <p id="client-status" role="status" aria-live="polite"></p>
+            <div id="clients-list" class="clients-list"></div>
+        </section>
+    </main>
+</body>
+</html>

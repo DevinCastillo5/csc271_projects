@@ -153,6 +153,115 @@ input[aria-invalid="true"] {
     margin-right: 10px;
 }
 
+.client-dashboard {
+    float: none;
+    margin: 20px auto;
+}
+
+.client-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.clients-list {
+    display: block;
+}
+
+.client-summary p {
+    margin: 0;
+    padding: 8px;
+    text-align: center;
+}
+
+.client-summary strong {
+    color: rgb(15, 87, 125);
+    font-size: 24px;
+}
+
+.client-panel {
+    margin: 20px 0;
+}
+
+.client-form-grid {
+    display: grid;
+    /* used ai to find this grid-template-columns value */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.client-form-grid label,
+.client-list-heading label {
+    display: block;
+    margin-bottom: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.client-form-grid input,
+.client-form-grid select,
+.client-list-heading input,
+.client-card input {
+    box-sizing: border-box;
+    padding: 7px;
+    border: 1px solid rgb(150, 150, 150);
+    border-radius: 3px;
+}
+
+.client-form-grid input,
+.client-form-grid select,
+.client-list-heading input {
+    width: 100%;
+}
+
+.client-form-actions,
+.client-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.client-small-button {
+    margin: 5px 5px 5px 0;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.client-list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0 16px;
+}
+
+.client-list-heading h2 {
+    width: 100%;
+}
+
+.client-list-heading label {
+    flex: 1;
+}
+
+.client-list-heading input {
+    width: 340px;
+    max-width: 100%;
+}
+
+.client-card {
+    padding: 8px 0;
+}
+
+.client-card progress {
+    display: block;
+    width: 100%;
+    margin: 8px 0 14px;
+    accent-color: rgb(60, 110, 135);
+}
+
+.client-empty-state {
+    padding: 18px;
+}
+
 @media screen and (max-width: 600px) {
   .header a {
     float: none;
@@ -163,5 +272,18 @@ input[aria-invalid="true"] {
   .content {
     width: 100%;
     font-size: 18px;
+  }
+
+  .client-dashboard {
+    width: 100%;
+  }
+
+  .client-list-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .client-list-heading input {
+    width: 100%;
   }
 }
