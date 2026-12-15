@@ -71,19 +71,30 @@ a:visited {
 }
 
 .header a {
-    color: rgb(15, 87, 125);
-    float: left;
-    padding-top: 8px;
-    padding-left: 25px;
+    display: inline-block;
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 8px;
+    margin: 4px 8px 4px 0;
+    padding: 8px 14px;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .header a:hover {
     color: rgb(255, 255, 255);
-    text-decoration: underline;
+    background-color: rgb(15, 87, 125);
+}
+
+.header a:focus-visible {
+    outline: 2px solid rgb(15, 87, 125);
+    outline-offset: 2px;
 }
 
 .header a:active {
-    background-color:rgb(202, 242, 255);
+    background-color: rgb(0, 0, 0);
+    transform: translateY(1px);
 }
 
 .content {
@@ -104,6 +115,19 @@ a:visited {
 
 .trainer-card {
     vertical-align: top;
+}
+
+.trainer-list {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.trainer-card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    box-sizing: border-box;
 }
 
 .trainer-card-status {
